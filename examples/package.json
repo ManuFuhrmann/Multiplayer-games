@@ -1,0 +1,17 @@
+{
+  "name": "multiplayer-games-examples",
+  "version": "1.0.0",
+  "description": "Example implementations for the Multiplayer Games Platform",
+  "main": "index.js",
+  "scripts": {
+    "client": "node client-example.js",
+    "server": "node gameserver-example.js"
+  },
+  "keywords": ["examples"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "ws": "^8.14.2",
+    "axios": "^1.6.2"
+  }
+}

@@ -20,6 +20,28 @@ A comprehensive multiplayer gaming platform with user authentication, game serve
 - **Database**: MongoDB with Mongoose ODM
 - **Authentication**: JWT (JSON Web Tokens)
 - **Password Security**: bcryptjs
+- **Testing**: Jest, Supertest, MongoDB Memory Server
+
+## Quick Start with Demo Game
+
+Want to see the platform in action? Try the included Tic Tac Toe demo game!
+
+```bash
+# Start the platform server
+npm install
+cp .env.example .env
+# Edit .env with your MongoDB URI
+npm start
+
+# In another terminal, start the demo game
+cd demo-game-tictactoe
+npm install
+npm start
+
+# Open http://localhost:8080 in two browser windows and play!
+```
+
+See [demo-game-tictactoe/README.md](demo-game-tictactoe/README.md) for detailed instructions.
 
 ## Installation
 
@@ -663,6 +685,21 @@ Multiplayer-games/
 │   ├── utils/
 │   │   └── generateToken.js     # JWT token generation
 │   └── server.js                # Main server file
+├── __tests__/
+│   ├── setup/
+│   │   └── testDb.js            # Test database setup
+│   ├── models/                  # Model unit tests
+│   ├── api/                     # API integration tests
+│   └── websocket/               # WebSocket tests
+├── demo-game-tictactoe/
+│   ├── server.js                # Tic Tac Toe game server
+│   ├── game-logic.js            # Game rules and logic
+│   ├── public/                  # Web client
+│   │   ├── index.html
+│   │   ├── style.css
+│   │   └── game.js
+│   └── package.json
+├── examples/                    # Example implementations
 ├── .env.example                 # Environment template
 ├── .gitignore
 ├── package.json
@@ -693,6 +730,32 @@ npm run dev
 
 This uses nodemon for automatic server restarts on file changes.
 
+### Running Tests
+
+The project includes comprehensive tests for models, API endpoints, and WebSocket functionality.
+
+```bash
+# Run all tests
+npm test
+
+# Run tests in watch mode
+npm run test:watch
+
+# Run tests with coverage report
+npm run test:coverage
+```
+
+**Test Coverage**:
+- ✅ User model (authentication, validation, password hashing)
+- ✅ Game model (registration, heartbeat, metadata)
+- ✅ GameStats model (stats tracking, updates)
+- ✅ Friend model (friendships, duplicates)
+- ✅ Auth API (register, login, JWT)
+- ✅ Friends API (add, accept, remove)
+- ✅ Game Server WebSocket (register, heartbeat, stats)
+
+Tests use an in-memory MongoDB database, so you don't need MongoDB running to execute tests.
+
 ### Environment Variables
 
 - `PORT`: Server port (default: 3000)
@@ -700,6 +763,32 @@ This uses nodemon for automatic server restarts on file changes.
 - `JWT_SECRET`: Secret key for JWT signing
 - `JWT_EXPIRES_IN`: JWT expiration time
 - `NODE_ENV`: Environment (development/production)
+
+## Demo Game - Tic Tac Toe
+
+The repository includes a fully functional Tic Tac Toe game that demonstrates how to integrate with the platform.
+
+**Features**:
+- Real-time multiplayer gameplay
+- Automatic matchmaking
+- Beautiful responsive UI
+- Statistics tracking
+- Rematch functionality
+
+**To run**:
+```bash
+# Make sure the platform is running first
+npm start
+
+# In another terminal
+cd demo-game-tictactoe
+npm install
+npm start
+
+# Open http://localhost:8080 in two browsers
+```
+
+See the [demo game README](demo-game-tictactoe/README.md) for complete documentation.
 
 ## License
 

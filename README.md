@@ -43,7 +43,78 @@ npm start
 
 See [demo-game-tictactoe/README.md](demo-game-tictactoe/README.md) for detailed instructions.
 
-## Installation
+## 🐳 Docker Quick Start (Recommended)
+
+The easiest way to run the platform is using Docker Compose!
+
+### Prerequisites
+- Docker
+- Docker Compose
+
+### Start the Platform
+
+```bash
+# Start the platform with MongoDB
+docker-compose up -d
+
+# View logs
+docker-compose logs -f platform
+
+# The platform will be available at http://localhost:3000
+```
+
+### Start the Tic Tac Toe Demo Game
+
+```bash
+# In another terminal
+docker-compose -f docker-compose.tictactoe.yml up -d
+
+# View logs
+docker-compose -f docker-compose.tictactoe.yml logs -f
+
+# Play at http://localhost:8080
+```
+
+### Start Everything at Once
+
+```bash
+# Start platform and game together
+docker-compose up -d && docker-compose -f docker-compose.tictactoe.yml up -d
+
+# Stop everything
+docker-compose down && docker-compose -f docker-compose.tictactoe.yml down
+```
+
+### Useful Docker Commands
+
+```bash
+# Stop services
+docker-compose down
+docker-compose -f docker-compose.tictactoe.yml down
+
+# Rebuild after code changes
+docker-compose up -d --build
+docker-compose -f docker-compose.tictactoe.yml up -d --build
+
+# View logs
+docker-compose logs -f
+docker-compose -f docker-compose.tictactoe.yml logs -f tictactoe
+
+# Clean up volumes (removes database data)
+docker-compose down -v
+```
+
+### Environment Variables for Docker
+
+You can set environment variables in a `.env` file in the root directory:
+
+```env
+JWT_SECRET=your-super-secret-key-change-this
+```
+
+If not set, defaults will be used (not recommended for production).
+
+## Installation (Manual Setup)
 
 1. Clone the repository:
 ```bash

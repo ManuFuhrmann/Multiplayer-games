@@ -1,10 +1,8 @@
-version: '3.8'
-
 services:
   tictactoe:
     build:
-      context: .
-      dockerfile: Dockerfile.tictactoe
+      context: ./demo-game-tictactoe
+      dockerfile: ../Dockerfile.tictactoe
     container_name: tictactoe-game-server
     restart: unless-stopped
     ports:

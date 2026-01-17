@@ -43,6 +43,30 @@ npm start
 
 See [demo-game-tictactoe/README.md](demo-game-tictactoe/README.md) for detailed instructions.
 
+## 🌐 Web Frontend
+
+A modern web interface for user authentication and dashboard is included in the `frontend/` directory.
+
+**Features:**
+- Clean login and registration pages
+- Protected user dashboard
+- Secure JWT authentication
+- Responsive design
+
+**Quick Start:**
+```bash
+# Start the platform server first
+npm start
+
+# Serve the frontend (in another terminal)
+cd frontend
+python3 -m http.server 8000
+
+# Open http://localhost:8000 in your browser
+```
+
+See [frontend/README.md](frontend/README.md) for detailed documentation.
+
 ## 🐳 Docker Quick Start (Recommended)
 
 The easiest way to run the platform is using Docker Compose!

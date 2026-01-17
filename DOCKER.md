@@ -4,12 +4,13 @@ This guide covers running the Multiplayer Games Platform using Docker and Docker
 
 ## Architecture
 
-The platform consists of two main Docker Compose configurations:
+The platform consists of three Docker Compose configurations:
 
 1. **docker-compose.yml**: Platform server + MongoDB
-2. **docker-compose.tictactoe.yml**: Tic Tac Toe game server
+2. **docker-compose.frontend.yml**: Web frontend (nginx)
+3. **docker-compose.tictactoe.yml**: Tic Tac Toe game server
 
-Both services communicate through a shared Docker network.
+All services communicate through a shared Docker network.
 
 ## Prerequisites
 
@@ -50,7 +51,20 @@ docker-compose -f docker-compose.tictactoe.yml logs -f tictactoe
 The game will be available at:
 - Game UI: http://localhost:8080
 
-### 3. Play the Game
+### 3. Start the Frontend (Optional)
+
+```bash
+# In the same directory
+docker-compose -f docker-compose.frontend.yml up -d
+
+# Check logs
+docker-compose -f docker-compose.frontend.yml logs -f frontend
+```
+
+The frontend will be available at:
+- Web UI: http://localhost:8000
+
+### 4. Play the Game
 
 1. Open http://localhost:8080 in two different browser windows
 2. Enter different user IDs in each window
